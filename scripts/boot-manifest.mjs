@@ -14,13 +14,49 @@ import { join } from "node:path";
 
 const ROOT = new URL("..", import.meta.url).pathname;
 const VERCEL_STATIC = join(ROOT, ".vercel/output/static");
-const CHUNKS = [join(ROOT, ".next/static/chunks"), join(VERCEL_STATIC, "_next/static/chunks")].find((d) => existsSync(d));
+const MARK = "retrograde:stage-runtime";
+
+function findChunksDir() {
+  for (const d of [join(ROOT, ".next/static/chunks"), join(VERCEL_STATIC, "_next/static/chunks")]) {
+    if (existsSync(d)) return d;
+  }
+  const skip = new Set(["node_modules", "cache", "server", "types", "dev", "trace"]);
+  const queue = [join(ROOT, ".next"), join(ROOT, ".vercel")].filter((d) => existsSync(d));
+  while (queue.length) {
+    const dir = queue.shift();
+    let entries = [];
+    try {
+      entries = readdirSync(dir, { withFileTypes: true });
+    } catch {
+      continue;
+    }
+    for (const e of entries) {
+      if (e.isDirectory() && !skip.has(e.name)) queue.push(join(dir, e.name));
+      else if (e.isFile() && e.name.endsWith(".js")) {
+        try {
+          if (readFileSync(join(dir, e.name), "utf8").includes(MARK)) return dir;
+        } catch {
+          /* ignore unreadable */
+        }
+      }
+    }
+  }
+  return null;
+}
+
+const CHUNKS = findChunksDir();
 if (!CHUNKS) {
-  console.error(`[boot-manifest] no chunks directory found in .next/static/chunks or .vercel/output/static/_next/static/chunks`);
+  const ls = (d) => {
+    try {
+      return readdirSync(d).join(", ");
+    } catch {
+      return "(missing)";
+    }
+  };
+  console.error(`[boot-manifest] no chunks directory found. .next: [${ls(join(ROOT, ".next"))}] · .next/static: [${ls(join(ROOT, ".next/static"))}] · .vercel/output: [${ls(join(ROOT, ".vercel/output"))}]`);
   process.exit(1);
 }
 const OUT = join(ROOT, "public/boot-manifest.json");
-const MARK = "retrograde:stage-runtime";
 
 const files = readdirSync(CHUNKS).filter((f) => f.endsWith(".js"));
 const text = new Map(files.map((f) => [f, readFileSync(join(CHUNKS, f), "utf8")]));

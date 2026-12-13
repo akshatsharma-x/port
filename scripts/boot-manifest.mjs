@@ -66,20 +66,33 @@ if (marked.length !== 1) {
   process.exit(1);
 }
 // e.v(t=>Promise.all(["static/chunks/a.js","static/chunks/b.js"].map(t=>e.l(t))).then(()=>t(123)))
-const LIST = /\[((?:"static\/chunks\/[^"]+\.js",?)+)\]\.map\(/g;
+// Match any array of .js chunk paths passed to .map( (handles static/chunks/, static/immutable/chunks/, etc.)
+const LIST = /\[((?:"[^"]+\.js",?)+)\](?:\.map\(|,\s*)/g;
 let set = null;
 for (const src of text.values()) {
   for (const m of src.matchAll(LIST)) {
-    const list = [...m[1].matchAll(/"static\/chunks\/([^"]+\.js)"/g)].map((x) => x[1]);
-    if (list.includes(marked[0])) set = list;
+    const paths = [...m[1].matchAll(/"([^"]+\.js)"/g)].map((x) => x[1]);
+    if (paths.some((p) => p.split("/").pop() === marked[0])) {
+      set = paths;
+      break;
+    }
   }
   if (set) break;
 }
 if (!set) {
-  console.error(`[boot-manifest] no import lists ${marked[0]} — has Turbopack's chunk loading changed?`);
+  const hits = [];
+  for (const [file, src] of text) {
+    const idx = src.indexOf(marked[0]);
+    if (idx !== -1) hits.push(`${file}: ${src.slice(Math.max(0, idx - 60), idx + marked[0].length + 40)}`);
+  }
+  console.error(`[boot-manifest] no import lists ${marked[0]} — hits: ${hits.join(" | ") || "none"}`);
   process.exit(1);
 }
-const runtime = set.map((f) => ({ url: `/_next/static/chunks/${f}`, bytes: statSync(join(CHUNKS, f)).size }));
+const runtime = set.map((p) => {
+  const file = p.split("/").pop();
+  const url = p.startsWith("/") ? p : p.startsWith("_next/") ? `/${p}` : `/_next/${p}`;
+  return { url, bytes: statSync(join(CHUNKS, file)).size };
+});
 
 // every file the scenes fetch from /data/ — static ones from public/, route handlers prerendered at
 // build (force-static) from their .body — at its decoded size: what a reader counts. Next serves

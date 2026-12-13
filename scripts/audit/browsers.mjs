@@ -24,7 +24,7 @@ const TARGETS = [
   { name: "iOS Safari (iPhone 15, emulated)", type: webkit, launch: {}, context: { ...devices["iPhone 15"] }, desktop: false },
   { name: "Android Chrome (Pixel 7, emulated)", type: chromium, launch: { channel: "chrome" }, context: { ...devices["Pixel 7"] }, desktop: false },
 ];
-const PAGES = ["/", "/work/cognivault-ai", "/research/food-waste-cold-chain-sci-2026", "/this-page-does-not-exist"];
+const PAGES = ["/", "/work/researchx", "/research/food-waste-cold-chain-sci-2026", "/this-page-does-not-exist"];
 const IGNORE = [/status of 404/]; // the browser's own line for the 404 page's document
 const slug = (s) => s.replace(/[^a-z0-9]+/gi, "-").replace(/^-|-$/g, "").toLowerCase();
 

@@ -539,18 +539,18 @@ export const profile = {
 // TODO(akshat): the résumés give no work locations; "India" stands in for each
 
 export const experience = [
-  // the owner's next role (2026-11-26): "associate analyst - clinical and digital innovation and
-  // applications as an intern for now, from December 2026". The title's team is in the blurb (role ≤ 60)
-  // TODO(akshat): its location, stack and highlights once the work has started
+  // the owner's current role (2026-12): Associate Analyst Intern (Clinical & Digital Innovation & Applications)
   {
     company: "Merck Group",
-    role: "Associate Analyst (Intern)",
+    role: "Associate Analyst Intern",
     type: "internship",
     start: "2026-12",
     end: "present",
-    location: "India",
-    blurb: "Associate analyst intern in Merck Group's Clinical and Digital Innovation and Applications team.",
-    highlights: ["Joining in December 2026, straight after the generative-AI internship at United Airlines."],
+    location: "Bangalore, India",
+    blurb: "Associate analyst intern in Merck Group's Clinical & Digital Innovation & Applications team.",
+    highlights: [
+      "Introducing automations across Merck R&D Healthcare projects, streamlining manual data and reporting workflows.",
+    ],
     metrics: [],
     stack: [],
   },
@@ -563,9 +563,9 @@ export const experience = [
     location: "India",
     blurb: "Generative-AI intern on LLM model monitoring and automation for United's enterprise-level ML models.",
     highlights: [
-      "Built Cartographer with LangGraph, GPT-4.1 and Claude Sonnet 4.5: it generates 6 documentation artifacts in 2 LLM calls.",
-      "Developed a code knowledge graph of dependencies, API surfaces and architectural relationships across large codebases.",
-      "Cut inference cost to $0.08–0.11 a run with 22–25% token compression and SHA-256 caching, across 35 eval scenarios.",
+      "Worked on LLM Model Monitoring for enterprise-level ML models. Built Cartographer using LangGraph, GPT-4.1, and Claude Sonnet 4.5, automating generation of 6 documentation artifacts in 2 LLM calls.",
+      "Developed a code knowledge graph extracting dependencies, API surfaces, and architectural relationships across large codebases.",
+      "Cut inference cost to $0.08–0.11/run via 22–25% token compression and SHA256 caching across 35 eval scenarios.",
     ],
     metrics: [
       { label: "Documentation artifacts", value: 6 },
@@ -753,8 +753,6 @@ export const projects = [
     title: "ResearchX",
     subtitle: "A 17-agent research pipeline that checks every citation",
     year: null,
-    // TODO(akshat): a fork of Adyashas/ResearchX: Adyashas made the first commit (2026-08-12), your two
-    // (2026-11-26) wire up the full research pipeline and make it deployable. Say what your role was
     role: null,
     category: "AI system",
     summary: "Ask a hard question: 17 LangGraph agents plan the research, search the web, papers and news in parallel, fact-check each claim and write a report whose every citation points to a real source.",
@@ -797,7 +795,7 @@ export const projects = [
       { label: "Historical resumes", value: 2361 },
     ],
     stack: ["Python", "Streamlit", "Sentence-BERT", "Transformers", "TF-IDF", "LinearSVC", "PCA", "NLTK", "Plotly"],
-    links: { repo: "https://github.com/akshatsharma-x/cv-scan" },
+    links: { live: "https://cv-scangit-sx3ikzevbggbmbdryzkftk.streamlit.app/", repo: "https://github.com/akshatsharma-x/cv-scan" },
     media: [
       { type: "image", src: "/media/projects/resume-screening/cover.avif", alt: "CV-Scan's home page: “Screen resumes with intelligent precision,” its live figures (2,361 historical resumes, 24 categories, a 0.89 ranking ROC-AUC) and the two scan modes." },
       { type: "image", src: "/media/projects/resume-screening/results.avif", alt: "The ranked leaderboard in the dark theme: hybrid, keyword and semantic scores, pool rank and predicted domain for every candidate.", width: 2296, height: 1314 },
@@ -936,25 +934,6 @@ export const projects = [
       { type: "image", src: "/media/projects/myhub/constellation.avif", alt: "The constellation: 131 recurring names on a deterministic dial.", width: 1440, height: 900 },
       { type: "image", src: "/media/projects/myhub/rhythms.avif", alt: "The rhythms page in the light theme: the hour dial and the week grid, where the archive has no noon.", width: 1440, height: 900 },
     ],
-    featured: false,
-    relatedPublicationSlugs: [],
-  },
-  {
-    slug: "cognivault-ai",
-    title: "Cognivault AI",
-    subtitle: "A multi-agent research assistant",
-    year: null,
-    role: null,
-    category: "AI system",
-    summary: "A multi-agent RAG system: agents coordinate over A2A, retrieve with FAISS and HyDE, read PDFs with Gemini Vision, and route sub-tasks by intent.",
-    problem: "Research work means finding sources, reading long PDFs and summarizing them, mostly by hand; one model answering everything blurs those very different sub-tasks.",
-    approach:
-      "Agents talk to each other over A2A, built with FastAPI, LangChain and Gemini 1.5. Retrieval combines FAISS with HyDE, and a custom orchestrator routes each automatable sub-task by intent. Gemini Vision extracts structured data from PDFs.",
-    outcome: "A working system on FastAPI, PostgreSQL, Next.js and Docker, with automated summarization, and retrieval evaluated with Ragas.",
-    metrics: [],
-    stack: ["FastAPI", "LangChain", "Gemini 1.5", "FAISS", "HyDE", "PostgreSQL", "Next.js", "Docker", "Ragas"],
-    links: {},
-    media: [{ type: "image", src: "/media/projects/cognivault-ai/cover.avif", alt: "A title card for Cognivault AI: its name, category and stack, set in type. The screenshot is to come." }],
     featured: false,
     relatedPublicationSlugs: [],
   },
@@ -1318,8 +1297,7 @@ export const testimonials = [] satisfies In["testimonials"];
 // ── currently ────────────────────────────────────────────────────────────────────────────────
 
 export const currentFocus = [
-  // TODO(akshat): Cartographer was United Airlines' (June to November 2026): say what you're building from December
-  { kind: "building", title: "Cartographer — LLM documentation tooling at United Airlines", detail: "LangGraph, GPT-4.1 and Claude Sonnet 4.5 on a code knowledge graph." },
+  { kind: "building", title: "Automations for Merck R&D Healthcare projects", detail: "Streamlining manual data and reporting workflows as an associate analyst intern." },
   // TODO(akshat): what you're reading isn't on the résumé
   { kind: "reading", title: "(to add)" },
   // TODO(akshat): taken from your SCI-2026 paper; say what you're researching now

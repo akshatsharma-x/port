@@ -22,7 +22,7 @@ module.exports = {
     collect: {
       startServerCommand: process.env.LHCI_NO_SERVER ? undefined : "npx next start -p 3200",
       startServerReadyPattern: "Ready",
-      url: [`${BASE}/`, `${BASE}/work/cognivault-ai`, `${BASE}/research/food-waste-cold-chain-sci-2026`],
+      url: [`${BASE}/`, `${BASE}/work/researchx`, `${BASE}/research/food-waste-cold-chain-sci-2026`],
       numberOfRuns: 3,
       settings: {
         throttlingMethod: "devtools",

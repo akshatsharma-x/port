@@ -187,9 +187,9 @@ async function edition(browser, theme, motion, device) {
   }
   // the pages
   for (const [label, path, scroll] of [
-    ["case", "/work/cognivault-ai", 0],
-    ["case-body", "/work/cognivault-ai", "hero"],
-    ["case-end", "/work/cognivault-ai", "end"],
+    ["case", "/work/researchx", 0],
+    ["case-body", "/work/researchx", "hero"],
+    ["case-end", "/work/researchx", "end"],
     ["paper", "/research/food-waste-cold-chain-sci-2026", 0],
     ["paper-body", "/research/food-waste-cold-chain-sci-2026", 0.9],
     ["no-signal", "/this-page-does-not-exist", 0],

@@ -25,7 +25,7 @@ const BASE = process.env.BASE_URL ?? "http://localhost:3200";
 const ROOT = new URL("../../", import.meta.url).pathname;
 const TAG = process.argv[2] ?? "now";
 const DIR = join(ROOT, ".artifacts", TAG);
-const ROUTES = ["/", "/work/cognivault-ai", "/research/food-waste-cold-chain-sci-2026", "/this-page-does-not-exist"];
+const ROUTES = ["/", "/work/researchx", "/research/food-waste-cold-chain-sci-2026", "/this-page-does-not-exist"];
 const gz = (buf) => gzipSync(buf, { level: 9 }).length;
 const kb = (n) => +(n / 1000).toFixed(1);
 const out = { tag: TAG, base: BASE, measuredAt: new Date().toISOString() };

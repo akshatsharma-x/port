@@ -41,20 +41,15 @@
       "inputHash": "636394f4",
       "bytes": {"640":15038,"768":19120,"1024":27939,"master":70342}
     },
-    "cognivault-ai": {
-      "source": "title-card",
-      "inputHash": "006d4540",
-      "bytes": {"640":8669,"768":11665,"1024":15921,"master":32021}
-    },
     "churn-prediction": {
       "source": "title-card",
-      "inputHash": "6f6a0bdb",
-      "bytes": {"640":11765,"768":14991,"1024":18884,"master":39490}
+      "inputHash": "c93cac20",
+      "bytes": {"640":11783,"768":15034,"1024":18998,"master":39596}
     },
     "wcag-analyzer": {
       "source": "title-card",
-      "inputHash": "0f6ee790",
-      "bytes": {"640":11797,"768":14498,"1024":18805,"master":40073}
+      "inputHash": "b7fe51de",
+      "bytes": {"640":11843,"768":14510,"1024":18850,"master":40178}
     }
   }
 }

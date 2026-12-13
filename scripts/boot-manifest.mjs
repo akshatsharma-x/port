@@ -9,11 +9,16 @@
  *
  *   npm run build   (runs this after next build)
  */
-import { readdirSync, readFileSync, rmSync, statSync, writeFileSync } from "node:fs";
+import { existsSync, readdirSync, readFileSync, rmSync, statSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 
 const ROOT = new URL("..", import.meta.url).pathname;
-const CHUNKS = join(ROOT, ".next/static/chunks");
+const VERCEL_STATIC = join(ROOT, ".vercel/output/static");
+const CHUNKS = [join(ROOT, ".next/static/chunks"), join(VERCEL_STATIC, "_next/static/chunks")].find((d) => existsSync(d));
+if (!CHUNKS) {
+  console.error(`[boot-manifest] no chunks directory found in .next/static/chunks or .vercel/output/static/_next/static/chunks`);
+  process.exit(1);
+}
 const OUT = join(ROOT, "public/boot-manifest.json");
 const MARK = "retrograde:stage-runtime";
 
@@ -60,18 +65,21 @@ walk(join(ROOT, "public/data"), "/data", () => true);
 walk(join(ROOT, ".next/server/app/data"), "/data", (f) => f.endsWith(".body"));
 data.sort((a, b) => a.url.localeCompare(b.url));
 
-writeFileSync(OUT, `${JSON.stringify({ version: 2, runtime, data }, null, 2)}\n`);
+const manifestJson = `${JSON.stringify({ version: 2, runtime, data }, null, 2)}\n`;
+writeFileSync(OUT, manifestJson);
+if (existsSync(VERCEL_STATIC)) writeFileSync(join(VERCEL_STATIC, "boot-manifest.json"), manifestJson);
 
 // Turbopack also copies a module worker's TypeScript source into static/media, under a module
 // no chunk ever requires (the worker itself ships as a bundled chunk): source is never an asset
-const MEDIA = join(ROOT, ".next/static/media");
-let strays = [];
-try {
-  strays = readdirSync(MEDIA).filter((f) => /\.(ts|tsx|mts)$/.test(f));
-} catch {
-  /* no media yet */
+for (const MEDIA of [join(ROOT, ".next/static/media"), join(VERCEL_STATIC, "_next/static/media")]) {
+  let strays = [];
+  try {
+    strays = readdirSync(MEDIA).filter((f) => /\.(ts|tsx|mts)$/.test(f));
+  } catch {
+    /* no media yet */
+  }
+  for (const f of strays) rmSync(join(MEDIA, f));
+  if (strays.length) console.log(`boot-manifest: removed ${strays.length} stray source file${strays.length === 1 ? "" : "s"} from ${MEDIA} (${strays.join(", ")})`);
 }
-for (const f of strays) rmSync(join(MEDIA, f));
-if (strays.length) console.log(`boot-manifest: removed ${strays.length} stray source file${strays.length === 1 ? "" : "s"} from static/media (${strays.join(", ")})`);
 const total = runtime.reduce((n, c) => n + c.bytes, 0);
 console.log(`boot-manifest: stage runtime = ${runtime.length} chunks, ${(total / 1e6).toFixed(2)} MB decoded · data = ${data.map((d) => `${d.url} ${d.bytes} B`).join(", ")} → public/boot-manifest.json`);

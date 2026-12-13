@@ -73,7 +73,7 @@ for (const theme of THEMES)
 
         // its body: the first screen is the full-bleed cover the PROJECTION lands on, all image
         test("a case study", async ({ page }) => {
-          await open(page, "/work/cognivault-ai");
+          await open(page, "/work/researchx");
           // exactly past the cover (scrollIntoView keeps the HUD's scroll-padding, so its last band showed)
           await page.evaluate(() => window.scrollTo(0, (document.querySelector(".case__hero")?.getBoundingClientRect().bottom ?? 0) + scrollY));
           await page.waitForTimeout(1500);

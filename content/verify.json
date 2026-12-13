@@ -8,7 +8,7 @@
       "target": "https://www.linkedin.com/in/akshatsharma-in/details/certifications/",
       "status": "blocked",
       "httpStatus": null,
-      "checkedAt": "2026-11-26"
+      "checkedAt": "2026-12-13"
     },
     "verifyUrl:cisco-network-fundamentals": {
       "kind": "verifyUrl",
@@ -16,7 +16,7 @@
       "target": "https://www.linkedin.com/in/akshatsharma-in/details/certifications/",
       "status": "blocked",
       "httpStatus": null,
-      "checkedAt": "2026-11-26"
+      "checkedAt": "2026-12-13"
     },
     "verifyUrl:claude-code-in-action": {
       "kind": "verifyUrl",
@@ -24,7 +24,7 @@
       "target": "https://www.linkedin.com/in/akshatsharma-in/details/certifications/",
       "status": "blocked",
       "httpStatus": null,
-      "checkedAt": "2026-11-26"
+      "checkedAt": "2026-12-13"
     },
     "verifyUrl:codechef-dsa-lab": {
       "kind": "verifyUrl",
@@ -32,7 +32,7 @@
       "target": "https://www.linkedin.com/in/akshatsharma-in/details/certifications/",
       "status": "blocked",
       "httpStatus": null,
-      "checkedAt": "2026-11-26"
+      "checkedAt": "2026-12-13"
     },
     "verifyUrl:coding-ninjas-data-analytics-workshop": {
       "kind": "verifyUrl",
@@ -40,7 +40,7 @@
       "target": "https://www.linkedin.com/in/akshatsharma-in/details/certifications/",
       "status": "blocked",
       "httpStatus": null,
-      "checkedAt": "2026-11-26"
+      "checkedAt": "2026-12-13"
     },
     "verifyUrl:gfg-oop-java": {
       "kind": "verifyUrl",
@@ -48,7 +48,7 @@
       "target": "https://www.linkedin.com/in/akshatsharma-in/details/certifications/",
       "status": "blocked",
       "httpStatus": null,
-      "checkedAt": "2026-11-26"
+      "checkedAt": "2026-12-13"
     },
     "verifyUrl:ibm-containers-docker-kubernetes-openshift": {
       "kind": "verifyUrl",
@@ -56,7 +56,7 @@
       "target": "https://www.linkedin.com/in/akshatsharma-in/details/certifications/",
       "status": "blocked",
       "httpStatus": null,
-      "checkedAt": "2026-11-26"
+      "checkedAt": "2026-12-13"
     },
     "verifyUrl:ibm-java-programming-for-beginners": {
       "kind": "verifyUrl",
@@ -64,7 +64,7 @@
       "target": "https://www.linkedin.com/in/akshatsharma-in/details/certifications/",
       "status": "blocked",
       "httpStatus": null,
-      "checkedAt": "2026-11-26"
+      "checkedAt": "2026-12-13"
     },
     "verifyUrl:nptel-design-analysis-algorithms": {
       "kind": "verifyUrl",
@@ -72,7 +72,7 @@
       "target": "https://www.linkedin.com/in/akshatsharma-in/details/certifications/",
       "status": "blocked",
       "httpStatus": null,
-      "checkedAt": "2026-11-26"
+      "checkedAt": "2026-12-13"
     },
     "verifyUrl:nptel-dsa-java": {
       "kind": "verifyUrl",
@@ -80,7 +80,7 @@
       "target": "https://www.linkedin.com/in/akshatsharma-in/details/certifications/",
       "status": "blocked",
       "httpStatus": null,
-      "checkedAt": "2026-11-26"
+      "checkedAt": "2026-12-13"
     },
     "verifyUrl:oracle-database-design": {
       "kind": "verifyUrl",
@@ -88,7 +88,7 @@
       "target": "https://www.linkedin.com/in/akshatsharma-in/details/certifications/",
       "status": "blocked",
       "httpStatus": null,
-      "checkedAt": "2026-11-26"
+      "checkedAt": "2026-12-13"
     },
     "verifyUrl:oracle-database-programming-sql": {
       "kind": "verifyUrl",
@@ -96,7 +96,7 @@
       "target": "https://www.linkedin.com/in/akshatsharma-in/details/certifications/",
       "status": "blocked",
       "httpStatus": null,
-      "checkedAt": "2026-11-26"
+      "checkedAt": "2026-12-13"
     },
     "verifyUrl:red-hat-system-administration-i": {
       "kind": "verifyUrl",
@@ -104,7 +104,7 @@
       "target": "https://www.linkedin.com/in/akshatsharma-in/details/certifications/",
       "status": "blocked",
       "httpStatus": null,
-      "checkedAt": "2026-11-26"
+      "checkedAt": "2026-12-13"
     },
     "verifyUrl:red-hat-system-administration-ii": {
       "kind": "verifyUrl",
@@ -112,7 +112,7 @@
       "target": "https://www.linkedin.com/in/akshatsharma-in/details/certifications/",
       "status": "blocked",
       "httpStatus": null,
-      "checkedAt": "2026-11-26"
+      "checkedAt": "2026-12-13"
     },
     "verifyUrl:simplilearn-devops-git": {
       "kind": "verifyUrl",
@@ -120,7 +120,7 @@
       "target": "https://www.linkedin.com/in/akshatsharma-in/details/certifications/",
       "status": "blocked",
       "httpStatus": null,
-      "checkedAt": "2026-11-26"
+      "checkedAt": "2026-12-13"
     }
   }
 }

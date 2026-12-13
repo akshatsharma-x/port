@@ -313,7 +313,7 @@ if (run("motion")) await part("motion", async () => {
     seen.push(["/ (all sections, the terminal, a dossier)", await page.evaluate(() => window.__gl.created), svg, logs.length]);
     await ctx.close();
   }
-  for (const path of ["/work/cognivault-ai", "/research/food-waste-cold-chain-sci-2026", "/dev/credentials/full"]) {
+  for (const path of ["/work/researchx", "/research/food-waste-cold-chain-sci-2026", "/dev/credentials/full"]) {
     const { ctx, page, logs } = await open(path, { reduced: true });
     await page.evaluate(() => window.scrollTo(0, document.documentElement.scrollHeight));
     await page.waitForTimeout(800);
@@ -438,7 +438,7 @@ const axe = async (page) => {
   });
 };
 if (run("semantics")) await part("semantics", async () => {
-  const pages = [["/", {}], ["/work/cognivault-ai", {}], ["/research/food-waste-cold-chain-sci-2026", {}], ["/this-page-does-not-exist", {}]];
+  const pages = [["/", {}], ["/work/researchx", {}], ["/research/food-waste-cold-chain-sci-2026", {}], ["/this-page-does-not-exist", {}]];
   const shape = [];
   for (const [path] of pages) {
     const { ctx, page } = await open(path);
@@ -476,7 +476,7 @@ if (run("semantics")) await part("semantics", async () => {
       await p.locator("#archive .ledger__link").first().click();
       await p.waitForTimeout(1500);
     }],
-    ["a case study", "/work/cognivault-ai", {}, null],
+    ["a case study", "/work/researchx", {}, null],
     ["a paper's page", "/research/food-waste-cold-chain-sci-2026", {}, null],
     ["NO SIGNAL (404)", "/this-page-does-not-exist", {}, null],
     ["a phone", "/", { viewport: { width: 390, height: 844 }, mobile: true }, async (p) => sweep(p, 300)],
@@ -841,7 +841,7 @@ if (run("vitals")) await part("vitals", async () => {
 if (run("layout")) await part("layout", async () => {
   const over = [];
   for (const w of WIDTHS)
-    for (const path of ["/", "/work/cognivault-ai", "/research/food-waste-cold-chain-sci-2026", "/this-page-does-not-exist"]) {
+    for (const path of ["/", "/work/researchx", "/research/food-waste-cold-chain-sci-2026", "/this-page-does-not-exist"]) {
       const { ctx, page } = await open(path, { viewport: { width: w, height: Math.round(w * 0.62) || 600 }, mobile: w < 768, debug: false });
       await page.waitForTimeout(400);
       const o = await page.evaluate(() => document.documentElement.scrollWidth - innerWidth);
